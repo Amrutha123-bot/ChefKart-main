@@ -143,7 +143,7 @@ export default function ChefDashboard() {
       const { filename, url } = response.data;
       // url = full URL (http://localhost:5000/uploads/... or https://res.cloudinary.com/...)
       // Always store the full URL so <img src={dish.image}> works directly without rebuilding
-      const imageUrl = url || `http://localhost:5000/uploads/dishes/${filename}`;
+      const imageUrl = url || `${API_BASE}/uploads/dishes/${filename}`;
       setNewDish(d => ({ ...d, image: imageUrl }));
       setPreviewUrl(imageUrl); // update preview to use server URL (not blob URL)
       toast.success("📸 Image uploaded successfully!");

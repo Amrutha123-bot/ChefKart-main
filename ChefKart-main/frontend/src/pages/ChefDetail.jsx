@@ -67,7 +67,7 @@ export default function ChefDetail() {
 
   useEffect(() => {
     chefAPI.getById(id)
-      .then(r => { setChef(r.data.chef); setReviews(r.data.reviews || []); })
+      .then(r => { console.log("CHEF DATA:", r.data.chef); setChef(r.data.chef); setReviews(r.data.reviews || []); })
       .catch(() => nav('/chefs'))
       .finally(() => setLoading(false));
   }, [id]);
